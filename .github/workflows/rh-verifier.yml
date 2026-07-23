@@ -1,0 +1,19 @@
+name: RH Arb verifier
+
+on:
+  push:
+    branches: [rh-verifier]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install python-flint
+        run: python -m pip install --upgrade pip python-flint
+      - name: Run interval verifier
+        run: python rh_verifier/verify_candidate.py
