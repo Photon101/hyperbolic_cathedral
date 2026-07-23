@@ -3,6 +3,7 @@ name: RH Arb verifier
 on:
   push:
     branches: [rh-verifier]
+  pull_request:
   workflow_dispatch:
 
 jobs:
